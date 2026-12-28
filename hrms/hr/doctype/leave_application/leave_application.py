@@ -74,6 +74,11 @@ class LeaveApplication(Document, PWANotificationsMixin):
 
 	def validate(self):
 		validate_workflow_states(self)
+		# Synchronize status with workflow state
+		if self.workflow_state == "Rejected":
+			self.status = "Rejected"
+		elif self.docstatus == 0 and self.status == "Rejected":
+			self.status = "Open"
 		validate_active_employee(self.employee)
 		set_employee_name(self)
 		self.validate_dates()		
