@@ -212,7 +212,10 @@ scheduler_events = {
     "cron": {
 		"0 7 * * *": [
 			"hrms.hr.hr_custom_functions.post_casual_leaves"
-		]
+		],
+		"5 0 * * *": [
+            "hrms.hr.doctype.officiating_employee.officiating_employee.check_off_exp"
+        ]
 	},
 
 	"all": [

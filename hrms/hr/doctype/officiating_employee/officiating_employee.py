@@ -85,11 +85,27 @@ class OfficiatingEmployee(Document):
 
 		frappe.msgprint("Permissions Revoked")
 
-def check_off_exp():
-	off = frappe.db.sql("""select name from `tabOfficiating Employee` 
-		where docstatus = 1 and to_date = %(today)s""", {"today": add_days(nowdate(), -1)}, as_dict=True)
-	for a in off:
-		print(str(a))
-		doc = frappe.get_doc("Officiating Employee", a)
-		doc.revoke_perm()
 
+def check_off_exp():
+    off = frappe.db.sql("""
+        SELECT name
+        FROM `tabOfficiating Employee`
+        WHERE docstatus = 1
+            AND IFNULL(revoked, 0) = 0
+            AND to_date < %(today)s
+        ORDER BY to_date ASC
+    """, {"today": nowdate()}, as_dict=True)
+
+    for a in off:
+        frappe.db.savepoint("officiating_revoke")
+
+        try:
+            doc = frappe.get_doc("Officiating Employee", a.name)
+            doc.revoke_perm()
+
+        except Exception:
+            frappe.db.rollback(save_point="officiating_revoke")
+            frappe.log_error(
+                title=f"Officiating Revocation Failed: {a.name}",
+                message=frappe.get_traceback()
+            )
