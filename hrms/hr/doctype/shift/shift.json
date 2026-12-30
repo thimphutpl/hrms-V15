@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{shift_name}-{fiscal_year}",
+ "creation": "2026-12-04 09:20:35.509172",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "amended_from",
+  "company",
+  "holiday_list",
+  "section_break_lttt",
+  "shift_schedule",
+  "shift_name",
+  "start_time",
+  "end_time",
+  "column_break_xbyy",
+  "fiscal_year",
+  "attendance_location",
+  "section_break_coia",
+  "working_hours_threshold_for_present",
+  "column_break_hyrw",
+  "working_hours_threshold_for_half_day",
+  "column_break_tbai",
+  "working_hours_threshold_for_absent",
+  "column_break_zsmh",
+  "check_out_grace_period",
+  "section_break_ibxl",
+  "week"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Shift",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "label": "Fiscal Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "section_break_lttt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "shift_name",
+   "fieldtype": "Data",
+   "label": "Shift Name"
+  },
+  {
+   "fieldname": "column_break_xbyy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_coia",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "working_hours_threshold_for_half_day",
+   "fieldtype": "Float",
+   "label": "Working Hours Threshold for Half Day",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_tbai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "working_hours_threshold_for_absent",
+   "fieldtype": "Float",
+   "label": "Working Hours Threshold for Absent",
+   "precision": "1"
+  },
+  {
+   "fieldname": "section_break_ibxl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "week",
+   "fieldtype": "Table",
+   "label": "Week",
+   "options": "Assignment Rule Day"
+  },
+  {
+   "fieldname": "working_hours_threshold_for_present",
+   "fieldtype": "Float",
+   "label": "Working Hours Threshold for Present",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_hyrw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attendance_location",
+   "fieldtype": "Link",
+   "label": "Attendance Location",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "shift_schedule",
+   "fieldtype": "Link",
+   "label": "Shift Schedule",
+   "options": "Shift Schedule"
+  },
+  {
+   "fieldname": "column_break_zsmh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_out_grace_period",
+   "fieldtype": "Float",
+   "label": "Check Out Grace Period"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-30 09:20:39.664628",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Shift",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
