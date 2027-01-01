@@ -52,13 +52,6 @@ class AttendanceCheck(Document):
 
 				end_time = get_time(shift.end_time)
 				check_out_time = get_time(self.check_out_time)
-				check_out_grace_period = shift.check_out_grace_period
-				threshold_time = (
-				datetime.combine(getdate(), end_time)
-					+ timedelta(minutes=check_out_grace_period)
-				).time()
-
-
 				if check_out_time < end_time:
 					self.early_exit=1
 					if not self.early_check_out_reason:
@@ -69,16 +62,13 @@ class AttendanceCheck(Document):
 				else:
 					self.early_exit=0
 			
-			self.workflow_state = "Waiting for verification"
-			if self.check_in_time and self.check_out_time:
-				self.calculate_working_hours()
-				self.update_attendance_status()
+			
 
 			   
 
 	def on_submit(self):
-		# self.calculate_working_hours()
-		# self.update_attendance_status()
+		self.calculate_working_hours()
+		self.update_attendance_status()
 		self.create_attendance()
 		
 	def calculate_working_hours(self):
