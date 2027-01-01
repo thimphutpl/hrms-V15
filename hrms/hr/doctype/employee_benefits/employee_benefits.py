@@ -146,19 +146,63 @@ class EmployeeBenefits(Document):
 			id.employee_benefits_status = "Claimed"
 			id.save()
 
+	#added by kinzang N , CDCL IT to get limitation service year from HR setting
 	def validate_gratuity(self):
-		# self.total_amount = 0
 		for a in self.items:
-			# self.total_amount = self.total_amount + a.amount 
-			if a.benefit_type=="Provision for Employee Gratuity Fund":
-				date_of_joining = frappe.db.get_value("Employee", self.employee, "date_of_joining")
-				employee_group = frappe.db.get_value("Employee", self.employee, "employee_group")
+			if a.benefit_type == "Provision for Employee Gratuity Fund":
+				date_of_joining = frappe.db.get_value(
+                	"Employee", self.employee, "date_of_joining"
+            	)
+				
+				if not date_of_joining:
+					frappe.throw("Employee Date of Joining is missing.")
+				
+				employment_type = frappe.db.get_value(
+                	"Employee", self.employee, "employment_type"
+            	)
+
+            	# Get minimum service years from HR Settings
+				hr_settings = frappe.get_single("HR Settings")
+				minimum_years = hr_settings.minimum_years_for_gratuity or 5
+				
 				today_date = date.today()
-				years_in_service = flt(((today_date - date_of_joining).days)/364)
-				years_in_service = math.ceil(years_in_service) if (years_in_service - int(years_in_service)) >= 0.5 else math.floor(years_in_service)
-				if frappe.db.get_value("Employee", self.employee, "employment_type") != "Contract":
-					if years_in_service < 5:
-						frappe.throw("Should have minimum of 5 years in service for Gratuity. Only <b>{0}</b> year/s in Services as of now ".format(years_in_service))
+				
+				years_in_service = flt(
+                	(today_date - date_of_joining).days / 364
+            	)
+				
+				years_in_service = (
+                	math.ceil(years_in_service)
+                	if (years_in_service - int(years_in_service)) >= 0.5
+                	else math.floor(years_in_service)
+            	)
+				
+				if employment_type != "Contract":
+					if years_in_service < minimum_years:
+						frappe.throw(
+                        	"Should have minimum of <b>{0}</b> years "
+                        	"in service for Gratuity. Only <b>{1}</b> "
+                        	"year/s in service as of now.".format(
+                            	minimum_years, years_in_service
+                        	)
+                    	)		
+
+
+
+
+	# def validate_gratuity(self):
+	# 	# self.total_amount = 0
+	# 	for a in self.items:
+	# 		# self.total_amount = self.total_amount + a.amount 
+	# 		if a.benefit_type=="Provision for Employee Gratuity Fund":
+	# 			date_of_joining = frappe.db.get_value("Employee", self.employee, "date_of_joining")
+	# 			employee_group = frappe.db.get_value("Employee", self.employee, "employee_group")
+	# 			today_date = date.today()
+	# 			years_in_service = flt(((today_date - date_of_joining).days)/364)
+	# 			years_in_service = math.ceil(years_in_service) if (years_in_service - int(years_in_service)) >= 0.5 else math.floor(years_in_service)
+	# 			if frappe.db.get_value("Employee", self.employee, "employment_type") != "Contract":
+	# 				if years_in_service < 5:
+	# 					frappe.throw("Should have minimum of 5 years in service for Gratuity. Only <b>{0}</b> year/s in Services as of now ".format(years_in_service))
 	
 	def check_leave_encashment(self):
 		for a in self.items:
