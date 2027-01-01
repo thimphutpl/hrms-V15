@@ -10,6 +10,7 @@
   "emp_created_by",
   "standard_working_hours",
   "column_break_9",
+  "minimum_years_for_gratuity",
   "reminders_section",
   "send_birthday_reminders",
   "enable_bulk_overtime_payment",
@@ -1245,13 +1246,18 @@
    "fieldname": "asset_movement_notification_template",
    "fieldtype": "Data",
    "label": "Asset Movement Notification Template"
+  },
+  {
+   "fieldname": "minimum_years_for_gratuity",
+   "fieldtype": "Int",
+   "label": "Minimum Years of Service for Gratuity"
   }
  ],
  "icon": "fa fa-cog",
  "idx": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-05-12 14:11:05.369177",
+ "modified": "2027-01-01 15:08:15.899865",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "HR Settings",
